@@ -1,0 +1,170 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #0d1017;
+  color: #e6edf3;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+}
+
+.top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-start;
+  margin-bottom: 1.5rem;
+}
+
+.subtitle {
+  margin: 0.35rem 0 0;
+  color: #9aa7b8;
+  font-size: 0.92rem;
+}
+
+.privacy-controls {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.pill {
+  background: #171d29;
+  border: 1px solid #2b3548;
+  border-radius: 999px;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.82rem;
+  color: #b7c4d6;
+}
+
+.search-bar {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.search-bar input {
+  flex: 1;
+  padding: 0.8rem 1rem;
+  border-radius: 10px;
+  border: 1px solid #2b3548;
+  background: #141923;
+  color: #f0f6fc;
+  font-size: 1rem;
+}
+
+button {
+  padding: 0.8rem 1.1rem;
+  border-radius: 10px;
+  border: 1px solid #3b82f6;
+  background: #2563eb;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.mic-btn {
+  background: #1b2434;
+  border-color: #394863;
+}
+
+.mic-btn.is-listening {
+  border-color: #ef4444;
+  color: #fca5a5;
+}
+
+.ghost-btn {
+  background: transparent;
+  border-color: #334155;
+  color: #cbd5e1;
+  padding: 0.45rem 0.75rem;
+  font-size: 0.85rem;
+}
+
+.meta {
+  color: #9aa7b8;
+  margin: 1rem 0 0;
+}
+
+.error-box {
+  margin-top: 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  background: rgba(239, 68, 68, 0.14);
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  color: #fecaca;
+}
+
+.grid {
+  margin-top: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  background: #141923;
+  border: 1px solid #252f42;
+  border-radius: 12px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
+  background: #1e293b;
+  color: #93c5fd;
+  margin-right: 0.4rem;
+}
+
+.status {
+  font-size: 0.78rem;
+  color: #94a3b8;
+}
+
+.score {
+  color: #34d399;
+  font-size: 0.9rem;
+}
+
+.card h3 {
+  margin: 0;
+  font-size: 1.08rem;
+}
+
+.reason {
+  margin: 0;
+  color: #b7c4d6;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  flex: 1;
+}
+
+.card-actions {
+  display: flex;
+  justify-content: flex-end;
+}
