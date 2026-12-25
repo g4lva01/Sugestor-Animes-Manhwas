@@ -7,7 +7,7 @@ CREATE EXTENSION IF NOT EXISTS unaccent;
 CREATE TABLE works (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     canonical_title VARCHAR(255) NOT NULL,
-    canonical_title_norm VARCHAR(255) NOT NULL,
+    canonical_title_norm VARCHAR(255) NOT NULL UNIQUE,
     media_type VARCHAR(20) NOT NULL CHECK (media_type IN ('anime', 'manhwa')),
     status VARCHAR(30) NOT NULL DEFAULT 'unknown'
         CHECK (status IN ('releasing', 'finished', 'hiatus', 'unknown')),
@@ -16,6 +16,20 @@ CREATE TABLE works (
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+-- Trigger para atualizar updated_at automaticamente em UPDATE
+CREATE OR REPLACE FUNCTION set_updated_at()
+RETURNS TRIGGER AS $$
+BEGIN
+    NEW.updated_at = NOW();
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER trg_works_updated_at
+BEFORE UPDATE ON works
+FOR EACH ROW
+EXECUTE FUNCTION set_updated_at();
 
 -- 2. Variações de nomes, idiomas e apelidos (evita duplicar obra)
 CREATE TABLE work_aliases (
